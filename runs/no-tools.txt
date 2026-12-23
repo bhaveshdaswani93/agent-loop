@@ -1,0 +1,11 @@
+Round 1: stop_reason = end_turn
+
+Final answer:
+I can help with your gym bookings:
+
+Look up the details of a booking
+Find times for the same class on another day
+Refund a booking in full
+Pass anything else to the gym's staff, including changes I can't make myself
+
+To get started, send me the email on your membership, plus the booking ID (like BK-1234) if you have it.

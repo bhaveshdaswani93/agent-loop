@@ -1,0 +1,5 @@
+Round 1: stop_reason = tool_use
+  find_member {"email":"maya@example.com"}
+    result: {"memberId":"MEM-204","name":"Maya"}
+
+Error: No answer after MAX_ROUNDS = 1

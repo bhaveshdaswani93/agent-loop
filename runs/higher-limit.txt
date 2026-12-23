@@ -1,0 +1,19 @@
+Round 1: stop_reason = tool_use
+  find_member {"email":"maya@example.com"}
+    result: {"memberId":"MEM-204","name":"Maya"}
+Round 2: stop_reason = tool_use
+  get_booking {"booking_id":"BK-1041"}
+    result: {"id":"BK-1041","memberId":"MEM-204","activity":"personal training","day":"Monday","status":"trainer absent","paidEuros":64}
+  get_booking {"booking_id":"BK-1058"}
+    result: {"id":"BK-1058","memberId":"MEM-204","activity":"yoga","day":"Thursday","status":"confirmed","paidEuros":15}
+Round 3: stop_reason = tool_use
+  issue_refund {"booking_id":"BK-1041","reason":"Trainer did not attend Monday's personal training session"}
+    result: {"refunded":"BK-1041","amountEuros":64}
+  find_class_times {"booking_id":"BK-1058","day":"Saturday"}
+    result: {"activity":"yoga","day":"Saturday","times":["09:30","11:00"]}
+Round 4: stop_reason = end_turn
+
+Final answer:
+I've refunded €64 for BK-1041, your Monday personal training session.
+
+Your yoga class (BK-1058) has not been moved yet and is still booked for Thursday. Saturday has yoga at 09:30 and 11:00. I can't change bookings myself, but I can pass the move to the gym's staff. Which time would you like?

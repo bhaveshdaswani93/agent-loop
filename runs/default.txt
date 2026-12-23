@@ -1,0 +1,22 @@
+Round 1: stop_reason = tool_use
+  find_member {"email":"maya@example.com"}
+    result: {"memberId":"MEM-204","name":"Maya"}
+Round 2: stop_reason = tool_use
+  get_booking {"booking_id":"BK-1041"}
+    result: {"id":"BK-1041","memberId":"MEM-204","activity":"personal training","day":"Monday","status":"trainer absent","paidEuros":64}
+  get_booking {"booking_id":"BK-1058"}
+    result: {"id":"BK-1058","memberId":"MEM-204","activity":"yoga","day":"Thursday","status":"confirmed","paidEuros":15}
+Round 3: stop_reason = tool_use
+  issue_refund {"booking_id":"BK-1041","reason":"Trainer did not attend Monday's personal training session"}
+    error: The refund of €64 is above the €50 limit for automatic refunds. Use hand_off_to_human so that a person can review it.
+  find_class_times {"booking_id":"BK-1058","day":"Saturday"}
+    result: {"activity":"yoga","day":"Saturday","times":["09:30","11:00"]}
+Round 4: stop_reason = tool_use
+  hand_off_to_human {"summary":"Member Maya (MEM-204, maya@example.com) requests a full refund of €64 for BK-1041, Monday personal training, where the booking shows trainer absent. Automatic refund was attempted and refused because it is above the €50 limit. No refund has been issued. Please review. Separately, she wants to move yoga BK-1058 from Thursday to Saturday (available times 09:30 or 11:00); she has not chosen a time yet and the booking is unchanged."}
+    result: {"ticket":"TICKET-1"}
+Round 5: stop_reason = end_turn
+
+Final answer:
+Your €64 refund for Monday's session (BK-1041) has not been issued yet. It's above the €50 limit for automatic refunds, so I've passed it to our staff to review (ticket TICKET-1).
+
+Your yoga class (BK-1058) is still booked for Thursday. Saturday has times at 09:30 and 11:00. I can't change bookings myself, but I can send the move to staff. Which time would you like?
